@@ -1,0 +1,35 @@
+{{!< default}}
+<main id="main">
+    <section class="page-hero dark">
+      <span class="reg reg--tr" aria-hidden="true">+</span>
+      <div class="wrap">
+        <p class="kicker">The Zone Report</p>
+        <h1>Notes from the <span class="slant">floor.</span></h1>
+        <p class="lead">The Surgehall coaches write down what they teach: heart-rate training, strength blocks, playlists, mobility, and how to survive your first month. A new post every six weeks or so, on a Tuesday.</p>
+      </div>
+    </section>
+    <div class="zonebar"></div>
+
+    <section class="section" aria-label="Latest posts">
+      <div class="wrap">
+        <div class="posts">
+          {{#foreach posts}}
+            <article class="post-card">
+              <a class="post-card__media" href="{{url}}" tabindex="-1"><img src="{{img_url feature_image}}" alt="{{feature_image_alt}}" width="800" height="500" loading="lazy"></a>
+              <div class="post-card__body">
+                <div class="meta"><span>Zone Report</span><span>{{date format="MMMM D, YYYY"}}</span></div>
+                <h2><a href="{{url}}">{{title}}</a></h2>
+                <p>{{excerpt}}</p>
+                <p class="post-card__by">From the Surgehall coaches</p>
+              </div>
+            </article>
+          {{/foreach}}
+        </div>
+
+        <nav class="pagination" aria-label="Blog pages">
+          {{#if pagination.prev}}<a class="pagination__step" href="{{page_url "prev"}}">&larr; Newer</a>{{/if}}
+          {{#if pagination.next}}<a class="pagination__step" href="{{page_url "next"}}">Older &rarr;</a>{{/if}}
+        </nav>
+      </div>
+    </section>
+  </main>
